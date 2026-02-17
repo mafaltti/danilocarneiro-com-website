@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Currency Converter</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Currency Converter</h1>
+    <form class="form-inline">
+      <div class="form-group">
+        <label for="currency">Select a currency:</label>
+        <select id="currency" class="form-control">
+          <option value="BTC">Bitcoin (BTC)</option>
+          <option value="BRL">Brazilian Real (BRL)</option>
+          <option value="CNY">Chinese Yuan (CNY)</option>
+          <option value="EUR">Euro (EUR)</option>
+          <option value="JPY">Japanese Yen (JPY)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="value">Enter a value:</label>
+        <input type="number" id="value" value="1" class="form-control">
+      </div>
+      <button type="button" onclick="convert()" class="btn btn-primary">Convert to USD</button>
+    </form>
+    <br>
+    <p id="result"></p>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+  <script>
+    function convert() {
+      const currency = document.getElementById("currency").value;
+      const value = document.getElementById("value").value;
+
+      convertToUSD(currency, value)
+        .then(usdValue => {
+          document.getElementById("result").textContent = `${value} ${currency} = ${usdValue} USD`;
+        })
+        .catch(error => console.error(error));
+    }
+
+    function convertToUSD(currency, value) {
+      if (currency === "BTC") {
+        const API_URL = `https://api.coindesk.com/v1/bpi/currentprice.json`;
+
+        // Make a GET request to the API URL
+        return fetch(API_URL)
+          .then(response => response.json())
+          .then(data => {
+            // Get the exchange rate of USD to BTC from the API response
+            const rate = data.bpi.USD.rate_float;
+
+            // Convert the value to USD using the exchange rate
+            const usdValue = value * rate;
+
+            // Return the converted value rounded to two decimal places
+            return usdValue.toFixed(2);
+          })
+          .catch(error => console.error(error));
+      } else {
+        const API_URL = `https://api.exchangerate-api.com/v4/latest/${currency}`;
+
+        // Make a GET request to the API URL
+        return fetch(API_URL)
+          .then(response => response.json())
+          .then(data => {
+            // Get the exchange rate of USD to the specified currency from the API response
+            const rate = data.rates.USD;
+
+            // Convert the value to USD using the exchange rate
+            const usdValue = value / rate;
+
+            // Return the converted value rounded to two decimal places
+            return usdValue.toFixed(2);
+          })
+          .catch(error => console.error(error));
+      }
+    }
+  </script>
+</body>
+</html>

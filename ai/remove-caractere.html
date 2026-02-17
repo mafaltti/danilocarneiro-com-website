@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Remover caracteres de uma string</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+	<div class="container my-5">
+		<h1 class="text-center mb-4">Remover caracteres de uma string</h1>
+		<form>
+			<div class="form-group">
+				<label for="inputString">Insira uma string:</label>
+				<textarea rows="10" id="inputString" class="form-control" placeholder="Digite uma string aqui..." required></textarea>
+			</div>
+			<div class="form-group">
+				<label for="inputChars">Insira os caracteres a serem removidos (separados por ";"):</label>
+				<input type="text" id="inputChars" class="form-control" placeholder="Digite os caracteres a serem removidos aqui..." required></textarea>
+			</div>
+            <br>
+			<button type="submit" class="btn btn-primary btn-block">Remover caracteres</button>
+            <br>
+		</form>
+		<div class="output-container my-4">
+            <label for="inputString">Resultado:</label>
+			<textarea rows="10" id="output" class="form-control" placeholder="O resultado aparecerá aqui..."></textarea>
+		</div>
+	</div>
+
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+	<script>
+		const form = document.querySelector('form');
+		const output = document.getElementById('output');
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			const inputString = document.getElementById('inputString').value.trim();
+			const inputChars = document.getElementById('inputChars').value.trim();
+
+			if (!inputString || !inputChars) {
+				alert('Por favor, preencha todos os campos.');
+				return;
+			}
+
+			const charsArray = inputChars.split(';');
+			let outputString = inputString;
+
+			for (const char of charsArray) {
+				outputString = outputString.replaceAll(char, '');
+			}
+
+			output.value = outputString;
+		});
+	</script>
+</body>
+</html>

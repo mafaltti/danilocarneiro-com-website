@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character and Word Count</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    label {
+      font-weight: bold;
+    }
+    
+    textarea {
+      resize: vertical;
+    }
+    
+    #count {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+        <div class="card">
+          <div class="card-header">
+            <h3>Character and Word Count</h3>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="form-group">
+                <label for="input">Input String:</label>
+                <textarea class="form-control" id="input" rows="5" oninput="countCharactersAndWords()"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="count">Number of Characters:</label>
+                <p id="char-count">0 characters</p>
+              </div>
+              <div class="form-group">
+                <label for="count">Number of Words:</label>
+                <p id="word-count">0 words</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function countCharactersAndWords() {
+      var input = document.getElementById("input").value;
+      var charCount = input.length;
+      var wordCount = input.trim().split(/\s+/).length;
+      document.getElementById("char-count").innerHTML = charCount + " characters";
+      document.getElementById("word-count").innerHTML = wordCount + " words";
+    }
+  </script>
+  
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+<!--
+
+In this code, we create an input field and a paragraph element with an empty span element where the character count will be displayed. The oninput attribute is used to call the countCharacters() function every time the user types in the input field.
+
+The countCharacters() function gets the value of the input field using getElementById(), calculates the length of the input string using the length property, and updates the innerHTML of the count span with the character count.
+
+-->

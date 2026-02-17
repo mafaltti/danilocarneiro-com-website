@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <title>Consulta de CEP</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1 class="mb-4">Consulta de CEP</h1>
+      <div class="form-group">
+        <label for="cep-input">CEP:</label>
+        <input type="text" class="form-control" id="cep-input" placeholder="Digite o CEP">
+      </div>
+
+      <div class="mt-3" id="address-display"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script>
+      const cepInput = document.querySelector('#cep-input');
+      const addressDisplay = document.querySelector('#address-display');
+
+      cepInput.addEventListener('change', () => {
+        const cep = cepInput.value.replace(/\D/g, '');
+        if (cep.length !== 8) {
+          return;
+        }
+
+        fetch(`https://viacep.com.br/ws/${cep}/json/`)
+          .then(response => response.json())
+          .then(data => {
+            if (data.erro) {
+              addressDisplay.innerHTML = '<div class="alert alert-danger">CEP não encontrado</div>';
+              return;
+            }
+
+            const address = `${data.logradouro}, ${data.bairro}, ${data.localidade} - ${data.uf}`;
+            addressDisplay.innerHTML = `<div class="alert alert-success">${address}</div>`;
+          })
+          .catch(error => {
+            console.error(error);
+            addressDisplay.innerHTML = '<div class="alert alert-danger">Erro ao buscar endereço</div>';
+          });
+      });
+    </script>
+  </body>
+</html>
+
+
+
+<!--
+
+Para obter os dados completos de um CEP usando Javascript, podemos utilizar uma API externa, como a ViaCEP. Para isso, podemos usar a função fetch para enviar uma requisição HTTP para o endpoint da API, passando o CEP como parâmetro na URL. Em seguida, podemos extrair os dados retornados pela API e exibir na página.
+
+Nesse exemplo, o código assume que há um elemento de input com o ID cep-input na página, e um elemento para exibir o endereço com o ID address-display.
+
+O evento change é adicionado ao input, para que a busca do endereço seja feita quando o usuário terminar de digitar o CEP e mudar o foco para outro elemento.
+
+O código utiliza expressões regulares para remover todos os caracteres não numéricos do CEP antes de enviar a requisição para a API. Isso permite que o usuário digite o CEP com ou sem pontuação.
+
+O resultado da requisição é processado no callback do then, onde o código verifica se há algum erro na resposta da API. Se houver, exibe uma mensagem de erro. Caso contrário, extrai os dados de logradouro, bairro, localidade e UF e exibe na página.
+
+Se houver algum erro na requisição, o callback do catch exibe uma mensagem genérica de erro na página e loga o erro no console para fins de depuração.
+
+Este código cria uma página web com um campo de input para o usuário digitar o CEP e um elemento para exibir o endereço completo. Quando o usuário digita um CEP válido e muda o foco para outro elemento, o código faz uma requisição para a API do ViaCEP e exibe os dados de endereço retornados na página.
+
+Observe que, neste exemplo, a lógica do Javascript está no próprio documento HTML, dentro de uma tag <script>. É uma prática comum separar o Javascript em um arquivo externo, mas por simplicidade e praticidade, este exemplo inclui o código diretamente no documento.
+
+
+-->

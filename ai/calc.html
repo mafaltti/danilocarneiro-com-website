@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1 class="mb-4">Calculator</h1>
+      <div class="form-group">
+        <input type="text" id="result" class="form-control" readonly>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="clearResult()">C</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="backspace()">CE</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('+')">+</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('-')">-</button>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('7')">7</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('8')">8</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('9')">9</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('*')">*</button>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('4')">4</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('5')">5</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('6')">6</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('/')">/</button>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('1')">1</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('2')">2</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('3')">3</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="calculate()">=</button>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <button class="btn btn-secondary btn-block" onclick="insert('0')">0</button>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-secondary btn-block" onclick="insert('.')">.</button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    function insert(num) {
+      document.getElementById("result").value += num;
+    }
+    function clearResult() {
+      document.getElementById("result").value = "";
+    }
+    function backspace() {
+      var result = document.getElementById("result").value;
+      document.getElementById("result").value = result.slice(0, -1);
+    }
+    function calculate() {
+      var result = document.getElementById("result").value;
+      var res = eval(result);
+      document.getElementById("result").value = res;
+    }
+  </script>
+</html>
+
+
+<!--
+
+This calculator has the basic arithmetic operations (+, -, *, /), as well as clear (C), clear entry (CE), backspace, and decimal point. 
+The insert function is called whenever a button is clicked and the corresponding value is added to the input field. 
+The clearResult function clears the input field, backspace removes the last character, and calculate evaluates the expression and displays the result. Note that eval() is used here to evaluate the expression, but it is generally not recommended to use eval() for security reasons.
+
+-->

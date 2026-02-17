@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Convert Line Breaks to Commas</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <h1>Convert Line Breaks to Commas</h1>
+    <form>
+      <div class="form-group">
+        <label for="inputTextarea">Input:</label>
+        <textarea class="form-control" id="inputTextarea" rows="5" placeholder="Enter text with line breaks"></textarea>
+      </div>
+      <div class="form-group">
+        <button type="button" class="btn btn-primary" onclick="convertAndDisplay()">Convert</button>
+      </div>
+      <div class="form-group">
+        <label for="outputTextarea">Output:</label>
+        <textarea class="form-control" id="outputTextarea" rows="5"></textarea>
+      </div>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <script>
+    function convertToCommaSeparated(inputString) {
+      let outputString = inputString.replace(/\n/g, ",");
+      return outputString;
+    }
+
+    function convertAndDisplay() {
+      let inputTextarea = document.getElementById("inputTextarea");
+      let outputTextarea = document.getElementById("outputTextarea");
+      let inputString = inputTextarea.value;
+      let outputString = convertToCommaSeparated(inputString);
+      outputTextarea.value = outputString;
+    }
+  </script>
+</body>
+</html>

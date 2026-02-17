@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Remover caracteres de uma string iterativamente com um único botão</title>
+</head>
+<body>
+	<label for="inputString">Insira uma string:</label>
+	<input type="text" id="inputString">
+	<button onclick="removerCaractere()">Remover caractere</button>
+	<p id="output"></p>
+
+	<script>
+		let outputString;
+		let iteracaoIniciada = false;
+
+		function removerCaractere() {
+			// Obter o valor da string inserida pelo usuário
+			const inputString = document.getElementById("inputString").value;
+
+			// Se esta é a primeira iteração, pedir ao usuário para inserir o caractere a ser removido
+			if (!iteracaoIniciada) {
+				const inputChar = prompt("Insira o caractere a ser removido:");
+
+				// Remover o caractere usando o método replaceAll()
+				outputString = inputString.replaceAll(inputChar, '');
+
+				iteracaoIniciada = true;
+			} else { // Se esta não é a primeira iteração, pedir ao usuário para inserir o próximo caractere a ser removido
+				const inputChar = prompt("Insira o próximo caractere a ser removido (ou clique em Cancelar para finalizar):");
+
+				// Se o usuário inseriu um caractere, remover do outputString
+				if (inputChar !== null) {
+					outputString = outputString.replaceAll(inputChar, '');
+				} else { // Se o usuário clicou em Cancelar, exibir a string final e reiniciar
+					alert("A string final é: " + outputString);
+					iteracaoIniciada = false;
+					outputString = '';
+				}
+			}
+
+			// Exibir a string resultante na página
+			document.getElementById("output").textContent = outputString;
+		}
+	</script>
+</body>
+</html>
